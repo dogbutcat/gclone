@@ -1,9 +1,10 @@
-// gclone-local VFS integration: copied from rclone v1.75.1; see vfs/UPSTREAM.txt.
+// gclone-local VFS integration: copied from rclone v1.76.1; see vfs/UPSTREAM.txt.
 
 package mountlib_test
 
 import (
 	"context"
+	"errors"
 	"os"
 	"path/filepath"
 	"runtime"
@@ -14,6 +15,8 @@ import (
 	_ "github.com/dogbutcat/gclone/cmd/mount"
 	_ "github.com/dogbutcat/gclone/cmd/mount2"
 	"github.com/dogbutcat/gclone/cmd/mountlib"
+	"github.com/dogbutcat/gclone/vfs"
+	"github.com/dogbutcat/gclone/vfs/vfscommon"
 	_ "github.com/rclone/rclone/backend/local"
 	"github.com/rclone/rclone/fs"
 	"github.com/rclone/rclone/fs/config/configfile"
@@ -198,4 +201,22 @@ func TestRc(t *testing.T) {
 		require.Error(t, err)
 		require.True(t, os.IsNotExist(err))
 	})
+}
+
+func TestMountFailureVFSRelease(t *testing.T) {
+	localDir := t.TempDir()
+	f, err := fs.NewFs(context.Background(), localDir)
+	require.NoError(t, err)
+
+	failingMountFn := func(VFS *vfs.VFS, mountpoint string, opt *mountlib.Options) (<-chan error, func() error, string, error) {
+		return nil, nil, "", errors.New("simulated mount error")
+	}
+
+	mnt := mountlib.NewMountPoint(failingMountFn, "/invalid/mountpoint", f, &mountlib.Opt, &vfscommon.Opt)
+	initialActive := vfs.ActiveCount()
+
+	_, err = mnt.Mount()
+	require.Error(t, err)
+	assert.Contains(t, err.Error(), "simulated mount error")
+	assert.Equal(t, initialActive, vfs.ActiveCount(), "VFS should be shut down when MountFn fails")
 }

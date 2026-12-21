@@ -1,4 +1,4 @@
-// gclone-local VFS integration: copied from rclone v1.75.1; see vfs/UPSTREAM.txt.
+// gclone-local VFS integration: copied from rclone v1.76.1; see vfs/UPSTREAM.txt.
 
 //go:build !plan9
 
@@ -43,9 +43,10 @@ var OptionsInfo = fs.Options{{
 	Default: "",
 	Help:    "User name for authentication",
 }, {
-	Name:    "pass",
-	Default: "",
-	Help:    "Password for authentication",
+	Name:      "pass",
+	Default:   "",
+	Help:      "Password for authentication",
+	Sensitive: true,
 }, {
 	Name:    "no_auth",
 	Default: false,

@@ -1,4 +1,4 @@
-// gclone-local VFS integration: copied from rclone v1.75.2; see vfs/UPSTREAM.txt.
+// gclone-local VFS integration: copied from rclone v1.76.1; see vfs/UPSTREAM.txt.
 
 //go:build cmount && ((linux && cgo) || (darwin && cgo) || (freebsd && cgo) || (openbsd && cgo) || windows)
 
@@ -511,7 +511,7 @@ func (fsys *FS) Symlink(target string, newpath string) (errc int) {
 
 // Readlink reads the target of a symbolic link.
 func (fsys *FS) Readlink(path string) (errc int, linkPath string) {
-	defer log.Trace(path, "")("errc=%v, linkPath=%q", &errc, linkPath)
+	defer log.Trace(path, "")("errc=%v, linkPath=%q", &errc, &linkPath)
 	linkPath, err := fsys.VFS.Readlink(path)
 	return translateError(err), linkPath
 }

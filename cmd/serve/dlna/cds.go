@@ -1,4 +1,4 @@
-// gclone-local VFS integration: copied from rclone v1.75.1; see vfs/UPSTREAM.txt.
+// gclone-local VFS integration: copied from rclone v1.76.1; see vfs/UPSTREAM.txt.
 
 package dlna
 
@@ -308,6 +308,10 @@ func (cds *contentDirectoryService) Handle(action string, argsXML []byte, r *htt
 		var browse browse
 		if err := xml.Unmarshal(argsXML, &browse); err != nil {
 			return nil, err
+		}
+		// StartingIndex and RequestedCount are ui4 in the SCPD
+		if browse.StartingIndex < 0 || browse.RequestedCount < 0 {
+			return nil, upnp.Errorf(upnp.ArgumentValueInvalidErrorCode, "negative StartingIndex %d or RequestedCount %d", browse.StartingIndex, browse.RequestedCount)
 		}
 		// Samsung TVs sometimes send empty ObjectID, default to root container
 		if browse.ObjectID == "" {

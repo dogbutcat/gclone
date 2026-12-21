@@ -1,4 +1,4 @@
-// gclone-local VFS integration: copied from rclone v1.75.2; see vfs/UPSTREAM.txt.
+// gclone-local VFS integration: copied from rclone v1.76.1; see vfs/UPSTREAM.txt.
 
 // Package s3 implements a fake s3 server for rclone
 package s3
@@ -60,6 +60,11 @@ func newServer(ctx context.Context, f fs.Fs, opt *Options, vfsOpt *vfscommon.Opt
 			w.provider.Shutdown()
 		}
 	}()
+
+	if w.opt.NoCleanup {
+		fs.Logf("serve s3", "--no-cleanup is deprecated, use --directory-markers instead")
+		w.opt.DirectoryMarkers = true
+	}
 
 	if w.opt.EtagHash != "" && w.opt.EtagHash != "auto" {
 		err := w.etagHashType.Set(w.opt.EtagHash)

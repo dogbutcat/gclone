@@ -40,7 +40,7 @@ libfuse-dev, gcc
 
 ### Local VFS compatibility copy
 
-The VFS and its command adapters are synced with rclone v1.75.2 in this
+The VFS and its command adapters are synced with rclone v1.76.1 in this
 repository to isolate unlinked and rename-overwritten files from old handles,
 metadata updates and delayed writeback. Local consistency guards also keep
 delayed directory snapshots from discarding newly uploaded cache data. Builds use the
@@ -50,7 +50,7 @@ normal `go build` command and the official rclone module dependency.
 flowchart TD
     Entry["gclone entry"] --> Registry["Command and backend registration"]
     Registry --> Adapters["Local mount / serve / archive / updater adapters"]
-    Adapters --> VFS["Local vfs: v1.75.2 snapshot + lifecycle fix"]
+    Adapters --> VFS["Local vfs: v1.76.1 snapshot + lifecycle fix"]
     VFS --> FS["Official rclone fs interfaces"]
     FS --> Drive["gclone Drive / SA customization"]
     FS --> Backends["Other official backends"]

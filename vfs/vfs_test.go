@@ -1,4 +1,4 @@
-// gclone-local VFS integration: copied from rclone v1.75.2; see vfs/UPSTREAM.txt.
+// gclone-local VFS integration: copied from rclone v1.76.1; see vfs/UPSTREAM.txt.
 
 // Test suite for vfs
 
@@ -16,6 +16,7 @@ import (
 	"github.com/dogbutcat/gclone/vfs/vfscommon"
 	"github.com/rclone/rclone/fs"
 	"github.com/rclone/rclone/fstest"
+	"github.com/rclone/rclone/fstest/mockfs"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -540,6 +541,10 @@ func TestFillInMissingSizes(t *testing.T) {
 			wantTotal: 20, wantFree: 5, wantUsed: 15,
 		},
 		{
+			total: 20, free: -1, used: 25,
+			wantTotal: 20, wantFree: 0, wantUsed: 25,
+		},
+		{
 			total: 20, free: -1, used: -1,
 			wantTotal: 20, wantFree: 20, wantUsed: 0,
 		},
@@ -581,4 +586,20 @@ func TestVFSIsMetadataFile(t *testing.T) {
 	rawName, found = vfs.isMetadataFile("leaf.metadata")
 	assert.Equal(t, "leaf", rawName)
 	assert.Equal(t, true, found)
+}
+
+// Check CreateSymlink reports a failure to write the link
+func TestVFSCreateSymlinkError(t *testing.T) {
+	ctx := context.Background()
+	f, err := mockfs.NewFs(ctx, "mock", "root", nil)
+	require.NoError(t, err)
+	opt := vfscommon.Opt
+	opt.Links = true
+	vfs := New(ctx, f, &opt)
+	defer vfs.Shutdown()
+
+	_, err = vfs.CreateSymlink("target", "link")
+	require.ErrorIs(t, err, mockfs.ErrNotImplemented)
+	_, err = vfs.Stat("link")
+	assert.ErrorIs(t, err, ENOENT)
 }

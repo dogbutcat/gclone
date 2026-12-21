@@ -1,4 +1,4 @@
-// gclone-local VFS integration: copied from rclone v1.75.1; see vfs/UPSTREAM.txt.
+// gclone-local VFS integration: copied from rclone v1.76.1; see vfs/UPSTREAM.txt.
 
 //go:build unix
 
@@ -119,7 +119,6 @@ func mount(VFS *vfs.VFS, mountpoint string, opt *mountlib.Options) (asyncerrors 
 			out, umountErr = exec.Command(cmd[0], cmd[1:]...).CombinedOutput()
 		}
 		shutdownErr := s.Shutdown()
-		VFS.Shutdown()
 		if umountErr != nil {
 			out = bytes.TrimSpace(out)
 			return fmt.Errorf("%s: failed to umount the NFS volume %e", out, umountErr)
@@ -132,7 +131,6 @@ func mount(VFS *vfs.VFS, mountpoint string, opt *mountlib.Options) (asyncerrors 
 	nfs.OnUnmountFunc = func() {
 		s.UnmountedExternally = true
 		errChan <- nil
-		VFS.Shutdown()
 	}
 
 	actualMountpoint = mountpoint

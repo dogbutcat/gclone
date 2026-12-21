@@ -1,8 +1,8 @@
 {
   "purpose": "Local VFS override provenance and removal inventory",
   "upstream_module": "github.com/rclone/rclone",
-  "upstream_version": "v1.75.2",
-  "upstream_commit": "be8d6044eacb843b74d335db0c5fbe09222031fe",
+  "upstream_version": "v1.76.1",
+  "upstream_commit": "90b51bb9bccc1df9ab0edb9524b30345315ab00b",
   "lifecycle_patch_commit": "ef2553b129df9bad7393513a3e2297e29895e2cf",
   "copied_packages": {
     "backend/archive": "backend/archive",
@@ -44,16 +44,16 @@
     {
       "path": "backend/archive/archive.go",
       "upstream_path": "backend/archive/archive.go",
-      "upstream_sha256": "6990701ff9548aad31b2a8128392443a4fea53c98d3279a386686404e04a020a",
+      "upstream_sha256": "f6d3360832e03543eaf3214373375bc100000ea48ed5d09a6d1bc82eda5a5931",
       "kind": "upstream-copy",
-      "local_sha256": "fddec9a825dbe48b8d97648e32d3bb710739abf3986d3a7d07b9e79552e7846e"
+      "local_sha256": "a5cebe644758cf6e0d0a54c5214d6d912aac5ed19b7a0bb350d53d3b6a82d058"
     },
     {
       "path": "backend/archive/archive_internal_test.go",
       "upstream_path": "backend/archive/archive_internal_test.go",
-      "upstream_sha256": "dd29225b975348344f7ca48ba2c326cd989c19f1139e8a1f4a063e386de06c5b",
+      "upstream_sha256": "4aa1bfb5e3e5d422f9cf9de7642df5c86630f5f9b8d7b0505662e682dada300f",
       "kind": "upstream-copy",
-      "local_sha256": "bbcf23f8ae3dc17960921ae26bd27c7f24df3cb00e1b5e742ba8ed827e044de1"
+      "local_sha256": "ffd2fb3fe6d2bf1de582d582c6284149376c6d1d3058c6a4758dfa65e10cd0bc"
     },
     {
       "path": "backend/archive/archive_test.go",
@@ -79,9 +79,9 @@
     {
       "path": "backend/archive/squashfs/squashfs.go",
       "upstream_path": "backend/archive/squashfs/squashfs.go",
-      "upstream_sha256": "3bfa901036bd84e711c877f912efb1661f7b0c1de2ff250a769573617fd12f32",
+      "upstream_sha256": "ba381314a98c779c6715b57e52d1c051508eb6853bb7208918a52cf12c5b6605",
       "kind": "upstream-copy",
-      "local_sha256": "7d85be5bc1bb064ce38cd012c7b6bc8ad7faf50027d31a22a5f05e144d0edefc"
+      "local_sha256": "bb4701d37516c01624f760a991f9f56719544ed24c2ff6a904f2bc71d62059a5"
     },
     {
       "path": "backend/archive/squashfs/squashfs_internal_test.go",
@@ -128,16 +128,16 @@
     {
       "path": "backend/archive/zip/zip.go",
       "upstream_path": "backend/archive/zip/zip.go",
-      "upstream_sha256": "11a8fdbfc32ba15d19af1cd003b2d59f37e291339eacf7330644ea75dddfe4d0",
+      "upstream_sha256": "71a04c860dcd6d30cc6b2f340a212674e99ae71bdd9bb967e8ffb908601f3ff6",
       "kind": "upstream-copy",
-      "local_sha256": "3a4c29c6703420059386704d66a6fe40a943e9dc9127791da683a76af4322072"
+      "local_sha256": "fc9affc2ac23ed473a25d0f1d1ffebd7cf288c6519c1ae319a0dfc386648acc5"
     },
     {
       "path": "backend/archive/zip/zip_internal_test.go",
       "upstream_path": "backend/archive/zip/zip_internal_test.go",
-      "upstream_sha256": "4300e62463fce33066696660ea7c550842c85e160a7a46ff3947a9f33efe601c",
+      "upstream_sha256": "e752fec247c4ba061f65c99878752205f3682a51640d2e85795821661172db88",
       "kind": "upstream-copy",
-      "local_sha256": "8f28bb6035ff262b8a3cfec4adc6127dc00800ff58d767004b534c8b0cee19b5"
+      "local_sha256": "57a5fd1e9f52b1929d5162f0e7b0710caa38827ed588f50a3073ee3884caeac1"
     },
     {
       "path": "cmd/cmount/arch.go",
@@ -149,16 +149,16 @@
     {
       "path": "cmd/cmount/fs.go",
       "upstream_path": "cmd/cmount/fs.go",
-      "upstream_sha256": "fe9ce2965579beb0cb5a900b47afaca6570f4703a8d4382e383b4caf9d2dda7b",
+      "upstream_sha256": "906ce4185d97801846664fcce73a4d40e5f89cd5f83ca32676fcc3318e27849c",
       "kind": "upstream-copy",
-      "local_sha256": "9ed1db231e86832d817c17d493e87f08474f128e5fd1538f45c8256b243fbeb7"
+      "local_sha256": "2b0dc7dcf3f3b6c95911a8a7d557672920a2d377285cdf0849847643ba522e4e"
     },
     {
       "path": "cmd/cmount/mount.go",
       "upstream_path": "cmd/cmount/mount.go",
-      "upstream_sha256": "6632889dfd75c3384fc3f0c6a5e58e15b4a438056ea3811753070ba7d51a31e1",
+      "upstream_sha256": "0e3d83d65c545e38228a7746ccc656a5e82ec75dd3ed0a19b348658768ba140d",
       "kind": "upstream-copy",
-      "local_sha256": "2992e78c8f2b229220e6f1622686a3531182b41a3061e50154374586aafd664b"
+      "local_sha256": "484fb3e6594e92dde7b9e34644d4a3b4f7db111c2ccefade98a71649c54bb589"
     },
     {
       "path": "cmd/cmount/mount_brew.go",
@@ -247,9 +247,9 @@
     {
       "path": "cmd/mount/mount.go",
       "upstream_path": "cmd/mount/mount.go",
-      "upstream_sha256": "d4c7dbc4bcd40647bfabd27eba66718914a8a5d1c5f0c6d16df763e299a97cd4",
+      "upstream_sha256": "78c92300cfedd22e0d8adbe1cd2e161ddeec5c69f11bb0e77712657a2faaf2df",
       "kind": "upstream-copy",
-      "local_sha256": "5430115afa9221e1383dd46e9218a53a964d764f3899e9ce5b4a830f3b7c1035"
+      "local_sha256": "f229c028465e93e00b23d909ebb3e8b66417bc65a37efa711a594090cd05aa73"
     },
     {
       "path": "cmd/mount/mount_test.go",
@@ -310,9 +310,9 @@
     {
       "path": "cmd/mount2/mount.go",
       "upstream_path": "cmd/mount2/mount.go",
-      "upstream_sha256": "1b932c1758f15f8cc2be5fb450dea54e6d4118b36ca81666bff1860b98a9360f",
+      "upstream_sha256": "f3a2d36010681d8cb5df589fe611481292bd80dcddcd441e1064a429b8950e8f",
       "kind": "upstream-copy",
-      "local_sha256": "7c10f7280f2cb204df493c85a5c6cc7142366c2b416a4f26bca81cba7eae79c1"
+      "local_sha256": "569c22c017ead4b4f610b06623664fc4bfc46ffb63e7be94f7f1d0ec791d4977"
     },
     {
       "path": "cmd/mount2/mount_test.go",
@@ -387,9 +387,9 @@
     {
       "path": "cmd/mountlib/mount.go",
       "upstream_path": "cmd/mountlib/mount.go",
-      "upstream_sha256": "556ff25ff9d0a1477b7993330829e40eca834de89c3db921250e0cc91be70eef",
+      "upstream_sha256": "6e7efa73bbb928eae17913fc56ebdf7f6a77d0b42c9486517daedee989e88feb",
       "kind": "upstream-copy",
-      "local_sha256": "b5269b48838fbf794c1699cbb6f2a0b6dae38ba97691c46a82cd2181a58d95cf"
+      "local_sha256": "27e9c4d6e93c22777aeb9d69beada78a8044465c47aca79afb4d62d8224ec07e"
     },
     {
       "path": "cmd/mountlib/mount.md",
@@ -408,9 +408,9 @@
     {
       "path": "cmd/mountlib/rc_test.go",
       "upstream_path": "cmd/mountlib/rc_test.go",
-      "upstream_sha256": "0481fadf79e6187d38eaa9d575a99223901a1d50c2cf2bd9e9e7325c2ef8e042",
+      "upstream_sha256": "e73a436abbac5640e552bba95a9dcf143d2ce2af9d2a732e32a01194304d5d20",
       "kind": "upstream-copy",
-      "local_sha256": "ebb13b487a68988c09552ec4a118882ce073c2ab572fc2c4c1cd8c018fd6a652"
+      "local_sha256": "9e24d710c7ecec20345c1819a10f116c93d38914c6bcada663f1f76b2cd4ee7d"
     },
     {
       "path": "cmd/mountlib/utils.go",
@@ -422,9 +422,9 @@
     {
       "path": "cmd/nfsmount/nfsmount.go",
       "upstream_path": "cmd/nfsmount/nfsmount.go",
-      "upstream_sha256": "198f2f01e0f0e77b6a6b56653d2eafef11aa12c0db853076c2c7bd8d70741b5f",
+      "upstream_sha256": "0ade143b9efcdbfff4120f1a1700a359965efacb24b22ae9bd60b288553cc7f0",
       "kind": "upstream-copy",
-      "local_sha256": "5cf05ba17026204c3e94252ea41e43070f59f29af987205a7d916c06cb50510a"
+      "local_sha256": "75ad6e12fbdde49137af0dc55d8539098a593896d2e211a93ff631a2bae4ee4e"
     },
     {
       "path": "cmd/nfsmount/nfsmount_test.go",
@@ -450,9 +450,9 @@
     {
       "path": "cmd/serve/dlna/cds.go",
       "upstream_path": "cmd/serve/dlna/cds.go",
-      "upstream_sha256": "2dd80b135857e1158f9d7020eaf85dd1c98f422f4aa39ed42edbc0b488802ae2",
+      "upstream_sha256": "9ce1873a2495e43e4cfbf81e590fcc9630997432bbb0bf0a24a9cb14aba0c2b8",
       "kind": "upstream-copy",
-      "local_sha256": "e1393076a61a5b283d4644d2ac29eceb7749da1ea46e6e181a09f848e080a27f"
+      "local_sha256": "080489b8c1487369d7235d0971a1b4bf9731797c15e51a771924d8d7df81f7e6"
     },
     {
       "path": "cmd/serve/dlna/cds_test.go",
@@ -471,16 +471,16 @@
     {
       "path": "cmd/serve/dlna/dlna.go",
       "upstream_path": "cmd/serve/dlna/dlna.go",
-      "upstream_sha256": "4034172bef6e7369659d08900176a461fee7065bd477491425a8f09041a99b64",
+      "upstream_sha256": "8f5ad77cf22a24516acbe9946c808617544393b1f0128efae7dc2ff5977d5483",
       "kind": "upstream-copy",
-      "local_sha256": "b591dbfe1a87e0d9e7b7b7186e9daea67b455924e413ff2deae33f36b5aad26d"
+      "local_sha256": "cf4e632a08322d971dbd063452bb2726db486daa273de0eb71f5c0bf8d2616e3"
     },
     {
       "path": "cmd/serve/dlna/dlna_test.go",
       "upstream_path": "cmd/serve/dlna/dlna_test.go",
-      "upstream_sha256": "e2e223937dbab706229f54bb01f1a32b4b62c1a1aaa93e42379e8eb4583568d0",
+      "upstream_sha256": "339a6d224acdac2a1ca7c8be792c2b1e0facfdabf5976ecc80db6910d803c41d",
       "kind": "upstream-copy",
-      "local_sha256": "d0250ba8ae976c269af4ac01b588383ff41f0464d94d732e2a86eb106a7518fa"
+      "local_sha256": "116a3cfed6e9b1d3711266fad4f944529448592813e9adf7ca63499e6bca1789"
     },
     {
       "path": "cmd/serve/dlna/dlna_util.go",
@@ -695,9 +695,9 @@
     {
       "path": "cmd/serve/ftp/ftp.go",
       "upstream_path": "cmd/serve/ftp/ftp.go",
-      "upstream_sha256": "39a9c73d2b8e716163886c39c14eb29cb4013a5df6b5d2c39079073dd261a6be",
+      "upstream_sha256": "f22740b71d201acb70b686b99263883751dd90a3863e9894919af4a46bfa72b2",
       "kind": "upstream-copy",
-      "local_sha256": "352347a9de5198f28b69cba8bdf44017ae9840b657a08d9873ce6387cc0ee78a"
+      "local_sha256": "d0323ac4f79a76a13baf1771d49b23546c0bad7826ace36702ae210752e5523d"
     },
     {
       "path": "cmd/serve/ftp/ftp_crosssession_test.go",
@@ -821,9 +821,9 @@
     {
       "path": "cmd/serve/http/testdata/golden/index.html",
       "upstream_path": "cmd/serve/http/testdata/golden/index.html",
-      "upstream_sha256": "fa57fa7f2f3f5d898b1c8e879605d1fc6e319daee3ec575d3d4d684a17f14060",
+      "upstream_sha256": "db1a50ecde151e8453bbbe01e106fa02e7023d454214414158e0c417c8d1cb62",
       "kind": "upstream-copy",
-      "local_sha256": "fa57fa7f2f3f5d898b1c8e879605d1fc6e319daee3ec575d3d4d684a17f14060"
+      "local_sha256": "db1a50ecde151e8453bbbe01e106fa02e7023d454214414158e0c417c8d1cb62"
     },
     {
       "path": "cmd/serve/http/testdata/golden/indexhead.txt",
@@ -884,9 +884,9 @@
     {
       "path": "cmd/serve/http/testdata/golden/three.html",
       "upstream_path": "cmd/serve/http/testdata/golden/three.html",
-      "upstream_sha256": "1a3b267a86a3791bc6a88d9973909f2a983985cb6fea9856e0a2d02cbb44f51b",
+      "upstream_sha256": "90aabea488797a4f24b4ded4f7960013c91e31ebc4b0c095024eb9d62ec36d28",
       "kind": "upstream-copy",
-      "local_sha256": "1a3b267a86a3791bc6a88d9973909f2a983985cb6fea9856e0a2d02cbb44f51b"
+      "local_sha256": "90aabea488797a4f24b4ded4f7960013c91e31ebc4b0c095024eb9d62ec36d28"
     },
     {
       "path": "cmd/serve/http/testdata/golden/three.zip",
@@ -1010,23 +1010,23 @@
     {
       "path": "cmd/serve/proxy/proxy.go",
       "upstream_path": "cmd/serve/proxy/proxy.go",
-      "upstream_sha256": "cbd77e60db2b0293e9a7aaabc9dba97d311bf9f7ef9292ec217b0ab67532f712",
+      "upstream_sha256": "1ffdb247dbd33c3a1db025068fc21f0a7e84514e1161ec9c2a826b51e94d92b4",
       "kind": "upstream-copy",
-      "local_sha256": "a5fab8ea45495f9c67e269332244de37b3c7f2b261d5aa57b9f54e220292686a"
+      "local_sha256": "f7b2cbc22bf6cbec1f6de6e48badd7afe043ac8d76f756af55cf211be9183513"
     },
     {
       "path": "cmd/serve/proxy/proxy_code.go",
       "upstream_path": "cmd/serve/proxy/proxy_code.go",
-      "upstream_sha256": "dde97de36a382c55d95519e300990792f45afea863cb447ece169e7cddce2d99",
+      "upstream_sha256": "8c7c642195cd5d0be0ab758e93b4dda589d2152a8b95d6dbbea88f05573aaf1a",
       "kind": "upstream-copy",
-      "local_sha256": "459923574168df000c9ae08798ca1e1763e90f9bf2219fd41fc52dc0a7c71eae"
+      "local_sha256": "25786e6100d30502166d1abb275633ec05dd2365f695f8e0f4724dded7ad187c"
     },
     {
       "path": "cmd/serve/proxy/proxy_test.go",
       "upstream_path": "cmd/serve/proxy/proxy_test.go",
-      "upstream_sha256": "249248028790374f1c019b84eec6f14832177438acb28def7f0b26a3e2a90cdc",
+      "upstream_sha256": "5553bc4259040327ea36d6db59bee0b515a3ee794282031007da388d4ef17ed3",
       "kind": "upstream-copy",
-      "local_sha256": "5a949ec1f2b110e82c06586337db078be41c70d2c87a4dfd17f7a10d3a163970"
+      "local_sha256": "284fe2d17ffeacc2d4fab04341f1657beed7ff2081006f85a5471341eaf0cc6a"
     },
     {
       "path": "cmd/serve/proxy/proxyflags/proxyflags.go",
@@ -1038,16 +1038,16 @@
     {
       "path": "cmd/serve/s3/backend.go",
       "upstream_path": "cmd/serve/s3/backend.go",
-      "upstream_sha256": "aa99f5f49f0aba18c0ff97b78247079abf7a67cc078e40aff481c782801b1cd0",
+      "upstream_sha256": "7ac357a938ba6af80f186ce2c67cdf5efb186ff31fc0ecda2a05b5ab1efc2e6b",
       "kind": "upstream-copy",
-      "local_sha256": "3c4c7f259883eaddd0556fb3b3340c7027e745de42bdc7d8d089dd2e6f68daa6"
+      "local_sha256": "2009f069074637b8bb7996eb0370305ebd3c653156f342ad1bc32b2c0b1573a1"
     },
     {
       "path": "cmd/serve/s3/backend_test.go",
       "upstream_path": "cmd/serve/s3/backend_test.go",
-      "upstream_sha256": "d3a7f6adb285af295a712bd37004350aa4475defd87e749364e8dd80017eee8b",
+      "upstream_sha256": "672a8398cfede6d62785949706c975edd50846dbe9a86ef04366b33aa083da28",
       "kind": "upstream-copy",
-      "local_sha256": "6f094129ff40a307cb0eb8d12066c1ce7d4376338be1c76d5e9a3e4e4d46660a"
+      "local_sha256": "f2d57b6d865c4cbe9ccb2acbcbe917e06fca44205534bcbc35011842cd883cbf"
     },
     {
       "path": "cmd/serve/s3/ioutils.go",
@@ -1059,16 +1059,16 @@
     {
       "path": "cmd/serve/s3/list.go",
       "upstream_path": "cmd/serve/s3/list.go",
-      "upstream_sha256": "f1e848a1dfe6ed86b1094cfbcbc61e5cc205225497da325cfdfccb50a3b97ad6",
+      "upstream_sha256": "cb2773e1d5508d6e66a4b9ed0510f01d5eb22a105460771e42f6a46608eec05d",
       "kind": "upstream-copy",
-      "local_sha256": "fc7057e2a69f8f2d91bfd55d057739417d279dda29af2a2bb27199b2162e42d6"
+      "local_sha256": "233600a33ac2fc49473cb050d84ff501436d141130a5ae615b120b7a5ad87c7d"
     },
     {
       "path": "cmd/serve/s3/list_test.go",
       "upstream_path": "cmd/serve/s3/list_test.go",
-      "upstream_sha256": "dcfa5df8fb3c6cebd279ca546c7286e2d266f1ea6fb93efcf319c84243247864",
+      "upstream_sha256": "26c18b7f02beecf4f67072c084fb90cc2d3bc5cf2ddb8208b799caa3b36bc62a",
       "kind": "upstream-copy",
-      "local_sha256": "163ab78091ff49fbcf0a48a8f5629f3a579771095162812b4f4f13695050dfdb"
+      "local_sha256": "d271fa4e0fde00f4be2bc4d8c404eee2e4e192eaf883018cd21bd8714cf4dc8a"
     },
     {
       "path": "cmd/serve/s3/logger.go",
@@ -1080,51 +1080,51 @@
     {
       "path": "cmd/serve/s3/multipart.go",
       "upstream_path": "cmd/serve/s3/multipart.go",
-      "upstream_sha256": "f3b57b84208036915a60ffd6084ec436fca78a1f0ff95890c8ddfe842b0792a7",
+      "upstream_sha256": "d62b084c516fdfdbb65f7410cbf5cd4785e700f2911c195ab08f13ba98e2bab6",
       "kind": "upstream-copy",
-      "local_sha256": "9234a28d797dbde118ae886ce972329a1c275dd5318c6162dabeb7ed9c083bd3"
+      "local_sha256": "5db814658a462807bb6fb99e0d532b4f47f28955f179fe8a17d53588120b5137"
     },
     {
       "path": "cmd/serve/s3/multipart_test.go",
       "upstream_path": "cmd/serve/s3/multipart_test.go",
-      "upstream_sha256": "886af1ed3e2db450402c27b3fed3b193a80e84f35fdcb87c284cff2bf19db420",
+      "upstream_sha256": "a0601b850a5bd9a9d26d8895db96e2e6f2e81796cb2ba08a4cd57b2c854a086d",
       "kind": "upstream-copy",
-      "local_sha256": "c1a4bb45a3e77d80170c24f894adbdb62f707f8c5d820ae110ec9f743d8f67ef"
+      "local_sha256": "c1614b5ab13c59a403013d7dfaed0360c25e9b422001083775fb6bd6b41087be"
     },
     {
       "path": "cmd/serve/s3/put_test.go",
       "upstream_path": "cmd/serve/s3/put_test.go",
-      "upstream_sha256": "afc5d310ef72dd77717eb7b435e27da3941147f8e8ff86305fa7986c984f48c7",
+      "upstream_sha256": "eb0af8edcf8a9b33e4bd24828d8dee5b004e26def346aef55a314c8241c427ce",
       "kind": "upstream-copy",
-      "local_sha256": "f75b349169c989cc6c96b91e57624b3ee86fa56e4ee80852c667b39d0b15fe0b"
+      "local_sha256": "b63b04af3bb66c4a1699f865e422e24973ba03aaca3d4ccf1fa29ed8c8c34aab"
     },
     {
       "path": "cmd/serve/s3/s3.go",
       "upstream_path": "cmd/serve/s3/s3.go",
-      "upstream_sha256": "b1175f8541cc16ced035a68ee8fc2093c9e7a5d497449951cfe62b1bacb35a00",
+      "upstream_sha256": "62dd88f2260fd61a8b78419ba8d74e946f5b82bcdc45bb969d4828f0045ffdc8",
       "kind": "upstream-copy",
-      "local_sha256": "f951e1742b8f0e214c72754c21a263e321394bfdcfa043bf93df1ee924ba327a"
+      "local_sha256": "7a5339e250b1ade966a05e0dc49212655a2ef610f3de0d546983f9397e984e0f"
     },
     {
       "path": "cmd/serve/s3/s3_test.go",
       "upstream_path": "cmd/serve/s3/s3_test.go",
-      "upstream_sha256": "a2d54f811f7fd82797ed75883256fd8fcb378dcf7286c484ea7b06c0d70391f0",
+      "upstream_sha256": "ad4449cca48c9853c684dd619ad9436719b08eef749ef879e487ad9586fc8d26",
       "kind": "upstream-copy",
-      "local_sha256": "1d130b619800edab37984833a70ebcbd1bccc34d2920698014dbf460fcee0cc1"
+      "local_sha256": "935941fe740b6830de77f3d19fdf061aeb891776eeca7b654b086e2ce11b43c1"
     },
     {
       "path": "cmd/serve/s3/serve_s3.md",
       "upstream_path": "cmd/serve/s3/serve_s3.md",
-      "upstream_sha256": "ea766b8759c3ede180cd60b546f41e310ef76ef14c38bec42541be93cd2fa5c7",
+      "upstream_sha256": "a95e62159c00c6a8b9d20555134d495aa0990aade5f6cf65035b6d6186defb6c",
       "kind": "upstream-copy",
-      "local_sha256": "ea766b8759c3ede180cd60b546f41e310ef76ef14c38bec42541be93cd2fa5c7"
+      "local_sha256": "a95e62159c00c6a8b9d20555134d495aa0990aade5f6cf65035b6d6186defb6c"
     },
     {
       "path": "cmd/serve/s3/server.go",
       "upstream_path": "cmd/serve/s3/server.go",
-      "upstream_sha256": "ad42e4fb1e2268b4ec90d464d061361bcdf3a80d8018e34879bfbd9517d00f89",
+      "upstream_sha256": "073c252fa53eb383ddad578d51fcd55dfab25e05ec821e2757a262c6a933da3b",
       "kind": "upstream-copy",
-      "local_sha256": "9241a1332daec4ae4c066a50e6e06685855751da7d24f7c595f8e7f18bf622b4"
+      "local_sha256": "bbc32843e14743dfcb051cf7ed8b3e60476793e9bd11f36a4af6a16c597184a0"
     },
     {
       "path": "cmd/serve/s3/testdata/mybucket/foo/bar.txt",
@@ -1143,9 +1143,9 @@
     {
       "path": "cmd/serve/s3/utils.go",
       "upstream_path": "cmd/serve/s3/utils.go",
-      "upstream_sha256": "a33bd21e39391ab750cbe40b04806c6b413963ed3ffebb73ea267477a94f4bfc",
+      "upstream_sha256": "7dc712473514c932ec32d288a8afca8e4016717789fec80fc598bafbf02ede5b",
       "kind": "upstream-copy",
-      "local_sha256": "79c53b839ef587126fd9c0a8cb53b4b8e6041c82cd21909df9dbd4aa37d9c0eb"
+      "local_sha256": "dd870d47791c3c88fe5bfe2792f1e6645456aca18e9cf6c57491e72d47c2b08d"
     },
     {
       "path": "cmd/serve/s3/writeback_test.go",
@@ -1192,37 +1192,37 @@
     {
       "path": "cmd/serve/sftp/handler.go",
       "upstream_path": "cmd/serve/sftp/handler.go",
-      "upstream_sha256": "cc1a0abcd6a0a5d562905ba1c884b41f85ba018bbaaf71a44d12252fd1023208",
+      "upstream_sha256": "efcdfb7026127a4628a0bfcc38c8de3318b42225d426529e7ad2d2ea7462fcdd",
       "kind": "upstream-copy",
-      "local_sha256": "29ea4bde3b780081ab8e4e6c521e89712043795c2ddfddcf89371816caf75b85"
+      "local_sha256": "a87daf45bd9dcb9c89cb6d047b6723aa7152fd9cf8643b5cc9b0b90604345192"
     },
     {
       "path": "cmd/serve/sftp/handler_test.go",
       "upstream_path": "cmd/serve/sftp/handler_test.go",
-      "upstream_sha256": "7dcfea2697a95faa0658f11d65dd0c9c68fe3ee7783c40e4e02030e96d56cd58",
+      "upstream_sha256": "5a4f3bec672392599af67dfc1a481820f84ec35a63bff018f85daaf4a3ca5d13",
       "kind": "upstream-copy",
-      "local_sha256": "9f0ebad034eca9fc4cb8428f28a80d66ad90ad1ef8fe6774d6523c90ec8b8c8a"
+      "local_sha256": "90e6c7455002e1d872b0b733402e52c7d034b7081420164a495adbae2ed2fd7b"
     },
     {
       "path": "cmd/serve/sftp/server.go",
       "upstream_path": "cmd/serve/sftp/server.go",
-      "upstream_sha256": "454d3b2ffdf03370106ed110e165cbf8b82f036085515cf0666fc9c71b87549d",
+      "upstream_sha256": "1869284f791afdc5b675c9a2de3eb175ee0d3691e6cfed2ce2313a59b7f63887",
       "kind": "upstream-copy",
-      "local_sha256": "edb0dfcfee6c44886e11098037f5d3c9655e085a32357003a0513c0668947125"
+      "local_sha256": "525b64bc34a66fc334f91977439508bd04bb3ff4e757b9022c5132a02a9f975a"
     },
     {
       "path": "cmd/serve/sftp/sftp.go",
       "upstream_path": "cmd/serve/sftp/sftp.go",
-      "upstream_sha256": "0abdfe2868125e7005dffd10faa8e93abb4d6acb767979fa8b3bc23b2cb64695",
+      "upstream_sha256": "b4f24b8850c73c269c52465914d16cde48304173815bc01d07032b474fb3f262",
       "kind": "upstream-copy",
-      "local_sha256": "b604c0b089dba06010d51809e2dd8e19457160e48a0aa423baec438e95f2f30f"
+      "local_sha256": "0b02080eadd4951de37b61c783d3a0877eb64005e3c476a70dd75f00a3d90fbc"
     },
     {
       "path": "cmd/serve/sftp/sftp_test.go",
       "upstream_path": "cmd/serve/sftp/sftp_test.go",
-      "upstream_sha256": "e5c0be3254f7fd96cd1d85758efe3b6b29050eb1898cc5c142c022c790e1c481",
+      "upstream_sha256": "e1b87dc8135de4dc1856257baf84308f52c54360a2ac352c6dc3a74989f074fc",
       "kind": "upstream-copy",
-      "local_sha256": "690e5b5c367bf2318239919cbc881e36d624eeecb548a80e5562ffa8b99498fc"
+      "local_sha256": "477f3432d2450fd3c66cc6e007461189e8c09bc4204142d24eb9c9fc1304896b"
     },
     {
       "path": "cmd/serve/sftp/sftp_unsupported.go",
@@ -1262,9 +1262,9 @@
     {
       "path": "cmd/serve/webdav/testdata/golden/index.html",
       "upstream_path": "cmd/serve/webdav/testdata/golden/index.html",
-      "upstream_sha256": "fa57fa7f2f3f5d898b1c8e879605d1fc6e319daee3ec575d3d4d684a17f14060",
+      "upstream_sha256": "db1a50ecde151e8453bbbe01e106fa02e7023d454214414158e0c417c8d1cb62",
       "kind": "upstream-copy",
-      "local_sha256": "fa57fa7f2f3f5d898b1c8e879605d1fc6e319daee3ec575d3d4d684a17f14060"
+      "local_sha256": "db1a50ecde151e8453bbbe01e106fa02e7023d454214414158e0c417c8d1cb62"
     },
     {
       "path": "cmd/serve/webdav/testdata/golden/indexhead.txt",
@@ -1311,9 +1311,9 @@
     {
       "path": "cmd/serve/webdav/testdata/golden/three.html",
       "upstream_path": "cmd/serve/webdav/testdata/golden/three.html",
-      "upstream_sha256": "1a3b267a86a3791bc6a88d9973909f2a983985cb6fea9856e0a2d02cbb44f51b",
+      "upstream_sha256": "90aabea488797a4f24b4ded4f7960013c91e31ebc4b0c095024eb9d62ec36d28",
       "kind": "upstream-copy",
-      "local_sha256": "1a3b267a86a3791bc6a88d9973909f2a983985cb6fea9856e0a2d02cbb44f51b"
+      "local_sha256": "90aabea488797a4f24b4ded4f7960013c91e31ebc4b0c095024eb9d62ec36d28"
     },
     {
       "path": "cmd/serve/webdav/testdata/golden/two-6.txt",
@@ -1346,16 +1346,23 @@
     {
       "path": "cmd/serve/webdav/webdav.go",
       "upstream_path": "cmd/serve/webdav/webdav.go",
-      "upstream_sha256": "ceac49e3f63995c836f60b90de412da1b58ddd06a5c015f57581a6827130ce63",
+      "upstream_sha256": "bf07fedada41c5ea8983e352595d6ca6301994abe16257d395569e48609e7b0e",
       "kind": "upstream-copy",
-      "local_sha256": "ea416d3dd7846975d6b95e31cf137d394aee916f8e8654f6a51507a399229b0b"
+      "local_sha256": "709c43bf6cc19a3c98038d4b36c1786c66d4309fa80b091330bf51fc44e5bb53"
+    },
+    {
+      "path": "cmd/serve/webdav/webdav_links_test.go",
+      "upstream_path": "cmd/serve/webdav/webdav_links_test.go",
+      "upstream_sha256": "76c4c7b5978f364a0943e620439e459ad55b2337b66bf70951452743c5efbcee",
+      "kind": "upstream-copy",
+      "local_sha256": "bebf33bc1d62c88591f35760d6ebc3e27308d56d0b763f3e9248f04290f799b6"
     },
     {
       "path": "cmd/serve/webdav/webdav_test.go",
       "upstream_path": "cmd/serve/webdav/webdav_test.go",
-      "upstream_sha256": "5458d3805a95aeb45455da9122b27f2f206d8ed37b47ba4e0fce292f0737d1f4",
+      "upstream_sha256": "cef9eadd3283cfd262f23ac404bb914a7f452f2b26740ff003c153036f6c2d69",
       "kind": "upstream-copy",
-      "local_sha256": "5b0737f5879732477280e31565c8e17e2ca2265a98f4c2a18aad8038a7a451b7"
+      "local_sha256": "121875a3c44eca45ce3beb7c82a35cd4849526050a7357c7d0ec165f0f913601"
     },
     {
       "path": "cmd/upstreamselfupdate/noselfupdate.go",
@@ -1451,9 +1458,9 @@
     {
       "path": "vfs/dir.go",
       "upstream_path": "vfs/dir.go",
-      "upstream_sha256": "6fcae7903bb4cc74be8b9e23fafc374796903029c57620e315ab560cf8cfc835",
+      "upstream_sha256": "637f6c98ae5079f380860e39e639ab912231d68b566eeddf723bf948454b989e",
       "kind": "lifecycle-fix",
-      "local_sha256": "678f6fbdb4260fa4861b316f5cdfca63cc645c0e10d9fd04bc2b440a064a3bba"
+      "local_sha256": "6fcad9063cabd5ee4496efccc78849d109e26f10a8cda581355816d765e1612d"
     },
     {
       "path": "vfs/dir_handle.go",
@@ -1472,9 +1479,16 @@
     {
       "path": "vfs/dir_test.go",
       "upstream_path": "vfs/dir_test.go",
-      "upstream_sha256": "70be6041a861722029618b30bb8379d21ed3f17a2d158035d4bdd8034e1871b3",
+      "upstream_sha256": "bfc521f994b9a3b450d2f2e17b6d4c033b01af790ba30388d19692581f84bee7",
       "kind": "upstream-copy",
-      "local_sha256": "19b0c29830640201df11e4c91657f08f22c440455ac434352bd1743808860f29"
+      "local_sha256": "ada630dfe2c0fdc28827c35687b8b954b6aaf72bd0b00336de1ea6375fb1eba4"
+    },
+    {
+      "path": "vfs/directory_handoff_test.go",
+      "upstream_path": null,
+      "upstream_sha256": null,
+      "kind": "gclone-local",
+      "local_sha256": "aed6af668615a46d2e9b63646aec39b5a958f3d37ec8144287b1a3b47f51d31d"
     },
     {
       "path": "vfs/directory_lock_latency_test.go",
@@ -1507,9 +1521,9 @@
     {
       "path": "vfs/file.go",
       "upstream_path": "vfs/file.go",
-      "upstream_sha256": "0411d72fbd6b9e4e73f1e904e0e3d082add590560439a9c3755c17f29c8aa223",
+      "upstream_sha256": "5d50aff15825460acd8ea4512c5f3b554d448dd7f92333bf65e7e7a1ec6b7c41",
       "kind": "lifecycle-fix",
-      "local_sha256": "fafdb48cdbdf2d55acf9eb930cc47057b7ba11cb74c3c362ca92266aac02cecf"
+      "local_sha256": "78f781f1f66eedb3f24bd3b45aff1016aeaf9c53be93b21c3a5115570d6dea06"
     },
     {
       "path": "vfs/file_test.go",
@@ -1542,9 +1556,9 @@
     {
       "path": "vfs/nodeaux_test.go",
       "upstream_path": "vfs/nodeaux_test.go",
-      "upstream_sha256": "96fa33afb196212ba61b150c5750877bbf50a8d113da9631c69406527b79878e",
+      "upstream_sha256": "136b161589f93031247f9778f067fb87948040292a939f6bff60c0c03d5980db",
       "kind": "upstream-copy",
-      "local_sha256": "95212d9dae77fae66acd9c1e95342859c79deacb478b6187370ceef0f28d75f2"
+      "local_sha256": "e76af9a17ada7d72d2687e9271da0bff5841870ef62130233292e686363c41a4"
     },
     {
       "path": "vfs/object_view.go",
@@ -1619,9 +1633,9 @@
     {
       "path": "vfs/read_write_test.go",
       "upstream_path": "vfs/read_write_test.go",
-      "upstream_sha256": "d1df117ae01c34c12b129e77b125976c8cb210e171dfbe72664bfef3ab737d97",
+      "upstream_sha256": "df53a572678ec3af6555059cb1e756d9aa1ec169ddfe07f13c58246341b7fdd7",
       "kind": "upstream-copy",
-      "local_sha256": "3b7d06b7992740196529d206d4fc221ca76e0b608518d9f23b24d516dd3aa565"
+      "local_sha256": "af28a3a5814cad88b15fd8d5f92ca02c2682822811d5e093180d333e539cec1c"
     },
     {
       "path": "vfs/rename_contention_test.go",
@@ -1711,9 +1725,9 @@
     {
       "path": "vfs/vfs.go",
       "upstream_path": "vfs/vfs.go",
-      "upstream_sha256": "fff1c396252675015874e25042e8e7ab38f6d26839e3698621e2bcc9e26ab094",
+      "upstream_sha256": "e26f44ec109de5e01b19b3cbd8057e7dabec9fa17540bc7c25c25f2b01a51fc5",
       "kind": "upstream-copy",
-      "local_sha256": "65d75e9dee3f7b58dcdcd5372f0ba39b603a7b9b775d41f25b4cc7895189f4b7"
+      "local_sha256": "b07c94dfcc1f0d5e1c54dc3d1154b53a1ad6db92c59579a49baf634a0df1af93"
     },
     {
       "path": "vfs/vfs.md",
@@ -1725,16 +1739,16 @@
     {
       "path": "vfs/vfs_case_test.go",
       "upstream_path": "vfs/vfs_case_test.go",
-      "upstream_sha256": "660b3fa84af8037c1e9aa40f46c6760c2cdf425a9f1dc8f6f074502c1e95ee9d",
+      "upstream_sha256": "9f565dfd8d2301b22d885c85966070c5a0aef5c7431fb2591f5cc8bcbd7e20a2",
       "kind": "upstream-copy",
-      "local_sha256": "793461cf6596875369627e87f8bced217d4061590a8fc0151c0db3f5f67e0b58"
+      "local_sha256": "d68ddb9ee2d7fe40660b6cc803a67a6b4dc742091e1220bb9711b8bfaca7dabc"
     },
     {
       "path": "vfs/vfs_test.go",
       "upstream_path": "vfs/vfs_test.go",
-      "upstream_sha256": "c236cd83f4f748ce1a9be4e456212e80c30bd7e8c7a258fcee4fb2ffa4f49f7b",
+      "upstream_sha256": "f8cf19bd0d7ea610959147c84a6821c6c81aa78fc3f2cd01d86374df25e0ac54",
       "kind": "upstream-copy",
-      "local_sha256": "a3a0da7c52812bb0cf1a3993ae12d1299110b4b1c1b8f0f85102d788bcb0b6e2"
+      "local_sha256": "93be89d204669d72b37db6a5cea7e20fe2f3a72776205814e766e72c70238625"
     },
     {
       "path": "vfs/vfscache/absence_dirty_test.go",
@@ -1760,9 +1774,9 @@
     {
       "path": "vfs/vfscache/cache_test.go",
       "upstream_path": "vfs/vfscache/cache_test.go",
-      "upstream_sha256": "277004e19e93ad2954e1a46715c98b789232e24aca7b4ca70e0d9dc355122612",
+      "upstream_sha256": "5dfe407f76b1190ae596bb20d1bcc5dc8059b59dc31db014c3be408375556a07",
       "kind": "upstream-copy",
-      "local_sha256": "779d77ff7f15d48614877d32b6cb6146c4cb80b7d0a4f508bb0e53dd8cf19074"
+      "local_sha256": "bf881365cf2ab298bf6a44281a427ff960200d959a0fd772ab8697b2d2184ebf"
     },
     {
       "path": "vfs/vfscache/downloaders/downloaders.go",
@@ -1788,16 +1802,16 @@
     {
       "path": "vfs/vfscache/item.go",
       "upstream_path": "vfs/vfscache/item.go",
-      "upstream_sha256": "020a4d2187d814bb390a262a68a1c04af827c0b5a3831930e4513416ddc9568d",
+      "upstream_sha256": "21935826d9e2dba191e75e50afc49a68cd2789911cbc1f5779bd632060901f72",
       "kind": "lifecycle-fix",
-      "local_sha256": "67f248e014b2c0d4ed149f1334ffa4eaefc00f7401180db38fa99dbdb41524a2"
+      "local_sha256": "af066e59c377fda9014223461eb2d1d4da7f7a9ea6e999f5aaf8fd99381883bf"
     },
     {
       "path": "vfs/vfscache/item_test.go",
       "upstream_path": "vfs/vfscache/item_test.go",
-      "upstream_sha256": "98e0c1803ef322d85c247dd11a5c73f29af10e38370f28318a31cdc8e1094ad4",
+      "upstream_sha256": "784a350c4d8a73955edb55189dc75ce5632fed539f2b1e21f04517cafe495cd9",
       "kind": "upstream-copy",
-      "local_sha256": "05e3ff4a34f37f7af94f0bb103ddb0d2bd61b08aa818a4260850ebecfe1f5ba5"
+      "local_sha256": "82da34b2b0e4a3d878f857b76b2e782bd062223c6d8b847354bb62a1f9373238"
     },
     {
       "path": "vfs/vfscache/item_waiter_test.go",
@@ -1966,16 +1980,16 @@
     {
       "path": "vfs/vfscache/writeback/writeback.go",
       "upstream_path": "vfs/vfscache/writeback/writeback.go",
-      "upstream_sha256": "9e4882a3473ff021e892d054ffeaba34ae31a7f29e10950d21b189ecd47a8740",
+      "upstream_sha256": "633d3edbfcf57ceac6e8a04c5bffff0214c4aa525e7e4790c8046478aed4ce5a",
       "kind": "upstream-copy",
-      "local_sha256": "3c71bee9e3127c64945c6332d068bb6d81dcc0c40efe3f24f451c1bdac414b81"
+      "local_sha256": "88b856813cb6a8dea25a67776840f69c879bf8839d82473628c6270fae6fbdcc"
     },
     {
       "path": "vfs/vfscache/writeback/writeback_test.go",
       "upstream_path": "vfs/vfscache/writeback/writeback_test.go",
-      "upstream_sha256": "1954739a0d2984f009390050e19937b5816ecad68210746e8abbb0eb38849af7",
+      "upstream_sha256": "25f5a43c7684448c92127fca37198c553f7d01d9b527af1c88dad05acd11f652",
       "kind": "upstream-copy",
-      "local_sha256": "e63b561583c61f0f614d00cfc40a573500272bfcbcd11b5c36b81f1a02a80425"
+      "local_sha256": "b693a344ba607440d1f60a3a294e874883247e4be6872a622082e5a422b3f17f"
     },
     {
       "path": "vfs/vfscommon/cachemode.go",
@@ -2113,9 +2127,16 @@
     {
       "path": "vfs/vfstest/os.go",
       "upstream_path": "vfs/vfstest/os.go",
-      "upstream_sha256": "bf2cbc4ec46b1b41c04377a7c1b50e0adab49ff7a55417bb8c65aac2f42615b0",
+      "upstream_sha256": "61d12f011d6f4e019a82eab416b2e16ab18273cc67d863420984ab98b288a03f",
       "kind": "upstream-copy",
-      "local_sha256": "cc8f6735b85249e97691a0394e19bbd8aa57f0a9fe23bed7f871b5eb302b41b3"
+      "local_sha256": "cfaa3881a21a1f946c04ea9b1967e78c71a5e86b75df997f8c5021c2138c09f7"
+    },
+    {
+      "path": "vfs/vfstest/os_unix_test.go",
+      "upstream_path": "vfs/vfstest/os_unix_test.go",
+      "upstream_sha256": "1243938042acc64abc26f9fe4afc45fa56aab363bb0cab3da1282cef5f8a3479",
+      "kind": "upstream-copy",
+      "local_sha256": "aac160178ac3f276714e6e08f2ac29e14c15617b51c2bef4d37117ace0291441"
     },
     {
       "path": "vfs/vfstest/read.go",
@@ -2204,23 +2225,23 @@
     {
       "path": "vfs/write_test.go",
       "upstream_path": "vfs/write_test.go",
-      "upstream_sha256": "009d79918310ffca87ea7faf712b9b30a197d3f72f1a28a4f1b9afae0767520b",
+      "upstream_sha256": "dc6ff950cee8d817cf5f1cc5579bef47f2a87cfb4266e9368c55e8219c5757a8",
       "kind": "upstream-copy",
-      "local_sha256": "83415bfc7d2ee698329518d128e7d198bfe6ad3bdaa0e76388160e9c0045e734"
+      "local_sha256": "67e018dd78b5d94cf6c32ffa264507ca024ee880ec26ca083f0a73efc357dafd"
     },
     {
       "path": "vfs/zip.go",
       "upstream_path": "vfs/zip.go",
-      "upstream_sha256": "be52700f9e6ec80541fb1f7901701187d597eab1012285da415702e8856edb49",
+      "upstream_sha256": "2542de676887b77715f0b82ab6162c01d134cb31be0093209d712c3e054f3460",
       "kind": "upstream-copy",
-      "local_sha256": "a26d14ab7b33b53441bd8b679da965f1f7cc2fb1c316d7a04ad040984749b880"
+      "local_sha256": "b7431d23058ec86e1f1198c19fc8d137e0fea530133c9372e4606ff55a7b198b"
     },
     {
       "path": "vfs/zip_test.go",
       "upstream_path": "vfs/zip_test.go",
-      "upstream_sha256": "9ff05e9113e56809c7e8be2d3d3c253ab7dbdfe61f4a19aa7badd00a14d7de29",
+      "upstream_sha256": "2f6b8e3cf76a0cad7ff4caca41143fb5c067506dde62c8ce12e146ae76f81fd0",
       "kind": "upstream-copy",
-      "local_sha256": "863b305e5d0bd895999172fc824f5f59c8d046fbb82d7e32767f5201b990467a"
+      "local_sha256": "71f6e0fb36ff1f98edcc659423760d440cfa5dd028ca7f1e36ba3efe43803e48"
     }
   ],
   "integration_adjustments": [
@@ -2247,7 +2268,7 @@
     "vfs/rc.go: remove inherited trailing space in help text",
     "vfs/COPYING.rclone: remove inherited extra final blank line"
   ],
-  "sync_note": "Synced official v1.75.2 while retaining gclone unlink lifetime and test integration changes.",
+  "sync_note": "Synced official v1.76.1, retaining local file lifetimes, cache coherence, directory lock handoffs and test integration.",
   "rename_lifetime_patch": {
     "gclone_version": "v1.75.2-mod1.6.5",
     "upstream_affected_version": "v1.75.2",

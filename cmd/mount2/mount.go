@@ -1,4 +1,4 @@
-// gclone-local VFS integration: copied from rclone v1.75.1; see vfs/UPSTREAM.txt.
+// gclone-local VFS integration: copied from rclone v1.76.1; see vfs/UPSTREAM.txt.
 
 //go:build linux || (darwin && amd64)
 
@@ -245,8 +245,6 @@ func mount(VFS *vfs.VFS, mountpoint string, opt *mountlib.Options) (<-chan error
 	// }
 
 	umount := func() error {
-		// Shutdown the VFS
-		fsys.VFS.Shutdown()
 		return server.Unmount()
 	}
 

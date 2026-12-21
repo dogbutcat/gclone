@@ -4,11 +4,11 @@ PURPOSE
   progress without retaining a global mutex across backend requests.
 
 SOURCE
-  github.com/rclone/rclone v1.75.2
-  commit be8d6044eacb843b74d335db0c5fbe09222031fe
+  github.com/rclone/rclone v1.76.1
+  commit 90b51bb9bccc1df9ab0edb9524b30345315ab00b
   original: lib/dircache/dircache.go
   original SHA256: 7c7fd889e5076b9c911402bd0c82f5d592685cf0abbe372fc43d27ddeadd7f07
-  https://github.com/rclone/rclone/blob/v1.75.2/lib/dircache/dircache.go
+  https://github.com/rclone/rclone/blob/v1.76.1/lib/dircache/dircache.go
   License: COPYING.rclone in this directory.
 
 LOCAL CHANGES

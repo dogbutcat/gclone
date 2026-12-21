@@ -1,4 +1,4 @@
-// gclone-local VFS integration: copied from rclone v1.75.2; see vfs/UPSTREAM.txt.
+// gclone-local VFS integration: copied from rclone v1.76.1; see vfs/UPSTREAM.txt.
 
 package vfscache
 
@@ -1767,6 +1767,9 @@ func (item *Item) WriteAtForKernel(b []byte, off int64, owner *KernelCacheOwner)
 //
 // This is used by the downloader to write bytes to the file.
 //
+// Bytes past the end of the item are not written; they are counted
+// as processed and skipped.
+//
 // It returns n the total bytes processed and skipped the number of
 // bytes which were processed but not actually written to the file.
 func (item *Item) WriteAtNoOverwrite(b []byte, off int64) (n int, skipped int, err error) {
@@ -1781,6 +1784,17 @@ func (item *Item) _writeAtNoOverwrite(b []byte, off int64) (n int, skipped int, 
 	}
 	if item.sourceMissing {
 		return 0, 0, fmt.Errorf("vfs cache: downloader no longer owns the source: %w", fs.ErrorObjectNotFound)
+	}
+
+	// Don't write past the end of the item. If the file was shrunk
+	// with Truncate while the remote object is still longer, the
+	// downloader would otherwise grow the cache file back to the
+	// size of the remote object.
+	beyond := 0
+	if end := off + int64(len(b)); end > item.info.Size {
+		keep := max(item.info.Size-off, 0)
+		beyond = len(b) - int(keep)
+		b = b[:keep]
 	}
 
 	var (
@@ -1822,6 +1836,10 @@ func (item *Item) _writeAtNoOverwrite(b []byte, off int64) (n int, skipped int, 
 		if err != nil {
 			break
 		}
+	}
+	if err == nil {
+		n += beyond
+		skipped += beyond
 	}
 	return n, skipped, err
 }

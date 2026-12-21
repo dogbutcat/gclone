@@ -1,10 +1,16 @@
 Purpose: document the temporary, repository-local VFS override in gclone.
 
 SOURCE
-  Synced with rclone v1.75.2, commit be8d6044eacb843b74d335db0c5fbe09222031fe.
+  Synced with rclone v1.76.1, commit 90b51bb9bccc1df9ab0edb9524b30345315ab00b.
   VFS lifetime fix originally prepared at ef2553b129df9bad7393513a3e2297e29895e2cf
-  against v1.75.1 and retained during this upgrade. Official v1.75.2 still
-  reproduces the unlink/writeback defect in all 8 Linux FUSE regression cases.
+  against v1.75.1 and retained during this upgrade. Official v1.75.2
+  reproduced the unlink/writeback defect in all 8 Linux FUSE regression cases.
+  The v1.76.1 changes to truncate, directory refresh and writeback scheduling
+  do not replace the local file-lifetime, cache ownership or kernel-view fixes.
+  Dir.rename propagates paths to retained children without reacquiring its
+  parent's mutex. The caller owns parent entry updates; descendant walks
+  recheck bindings after lock handoffs. Keep TestDirRenameParentEntries and
+  TestAncestorWalkPreservesCompletedChildRename together when resyncing.
   No additional remote fork or module replacement is required.
   go.mod continues to depend on the official github.com/rclone/rclone module.
   UPSTREAM.json records every copied file, original hash and import mapping.

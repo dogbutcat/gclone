@@ -1,4 +1,4 @@
-// gclone-local VFS integration: copied from rclone v1.75.2; see vfs/UPSTREAM.txt.
+// gclone-local VFS integration: copied from rclone v1.76.1; see vfs/UPSTREAM.txt.
 
 package vfs
 
@@ -7,10 +7,12 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"maps"
 	"os"
 	"runtime"
 	"slices"
 	"sort"
+	"sync"
 	"testing"
 	"time"
 	"unsafe"
@@ -385,12 +387,11 @@ func TestDirOpen(t *testing.T) {
 func TestDirCreate(t *testing.T) {
 	_, vfs, dir, _ := dirCreate(t)
 
-	origModTime := dir.ModTime()
-	time.Sleep(100 * time.Millisecond) // for low rez Windows timers
+	before := time.Now()
 	file, err := dir.Create("potato", os.O_WRONLY|os.O_CREATE)
 	require.NoError(t, err)
 	assert.Equal(t, int64(0), file.Size())
-	assert.True(t, dir.ModTime().After(origModTime))
+	assert.WithinRange(t, dir.ModTime(), before, time.Now())
 
 	fd, err := file.Open(os.O_WRONLY | os.O_CREATE)
 	require.NoError(t, err)
@@ -430,11 +431,10 @@ func TestDirMkdir(t *testing.T) {
 	_, err := dir.Mkdir("file1")
 	assert.Error(t, err)
 
-	origModTime := dir.ModTime()
-	time.Sleep(100 * time.Millisecond) // for low rez Windows timers
+	before := time.Now()
 	sub, err := dir.Mkdir("sub")
 	assert.NoError(t, err)
-	assert.True(t, dir.ModTime().After(origModTime))
+	assert.WithinRange(t, dir.ModTime(), before, time.Now())
 
 	// check the vfs
 	checkListing(t, dir, []string{"file1,14,false", "sub,0,true"})
@@ -554,6 +554,24 @@ func TestDirRemove(t *testing.T) {
 	assert.Equal(t, EROFS, err)
 }
 
+// Removing a directory leaves no virtual entries counted in its parent, so the
+// parent can still forget its cache.
+func TestDirRemoveVirtuals(t *testing.T) {
+	_, vfs, dir, _ := dirCreate(t)
+	root, err := vfs.Root()
+	require.NoError(t, err)
+
+	// Remove the directory's contents and then the directory, before a
+	// listing has confirmed the contents are gone.
+	require.NoError(t, dir.RemoveName("file1"))
+	require.NoError(t, root.RemoveName("dir"))
+
+	assert.False(t, root.ForgetAll(), "root holds virtual entries after rmdir")
+
+	dir.ForgetAll()
+	assert.False(t, root.ForgetAll(), "root holds virtual entries after the removed dir is forgotten")
+}
+
 func TestDirRemoveAll(t *testing.T) {
 	r, vfs, dir, _ := dirCreate(t)
 
@@ -578,11 +596,10 @@ func TestDirRemoveAll(t *testing.T) {
 func TestDirRemoveName(t *testing.T) {
 	r, vfs, dir, _ := dirCreate(t)
 
-	origModTime := dir.ModTime()
-	time.Sleep(100 * time.Millisecond) // for low rez Windows timers
+	before := time.Now()
 	err := dir.RemoveName("file1")
 	require.NoError(t, err)
-	assert.True(t, dir.ModTime().After(origModTime))
+	assert.WithinRange(t, dir.ModTime(), before, time.Now())
 	checkListing(t, dir, []string(nil))
 	root, err := vfs.Root()
 	require.NoError(t, err)
@@ -631,11 +648,10 @@ func TestDirRename(t *testing.T) {
 	dir = node.(*Dir)
 
 	// Rename a file
-	origModTime := dir.ModTime()
-	time.Sleep(100 * time.Millisecond) // for low rez Windows timers
+	before := time.Now()
 	err = dir.Rename("file1", "file2", root)
 	assert.NoError(t, err)
-	assert.True(t, dir.ModTime().After(origModTime))
+	assert.WithinRange(t, dir.ModTime(), before, time.Now())
 	checkListing(t, root, []string{"dir2,0,true", "file2,14,false"})
 	checkListing(t, dir, []string{"file3,15,false"})
 
@@ -858,4 +874,62 @@ func TestDirMetadataExtension(t *testing.T) {
 	if !errors.Is(err, fs.ErrorCantUploadEmptyFiles) {
 		require.NoError(t, err)
 	}
+}
+
+// Check that renaming a directory leaves its parent's directory entries alone,
+// so it can't corrupt the parent's map while the parent is iterating it.
+func TestDirRenameParentEntries(t *testing.T) {
+	_, vfs := newTestVFS(t)
+
+	root, err := vfs.Root()
+	require.NoError(t, err)
+	dir, err := root.Mkdir("dir")
+	require.NoError(t, err)
+
+	// Hold the root's read lock, as ForgetAll and ReadDirAll do while they
+	// iterate the root's entries, and rename the directory underneath it.
+	root.mu.RLock()
+	defer root.mu.RUnlock()
+	before := slices.Sorted(maps.Keys(root.items))
+
+	done := make(chan struct{})
+	go func() {
+		defer close(done)
+		dir.rename(root, fs.NewDir("dir2", t1))
+	}()
+	<-done
+
+	assert.Equal(t, before, slices.Sorted(maps.Keys(root.items)))
+}
+
+// TestDirModTimeRace checks that re-reading a parent's entries doesn't
+// race with reading the modification time of a child directory.
+func TestDirModTimeRace(t *testing.T) {
+	_, _, dir, _ := dirCreate(t)
+	root := dir.parent
+	require.NotNil(t, root)
+
+	var wg sync.WaitGroup
+	stop := make(chan struct{})
+	wg.Add(1)
+	go func() {
+		defer wg.Done()
+		for {
+			select {
+			case <-stop:
+				return
+			default:
+				_ = dir.ModTime()
+			}
+		}
+	}()
+	for range 2000 {
+		entries := fs.DirEntries{fs.NewDir("dir", time.Now())}
+		root.mu.Lock()
+		err := root._readDirFromEntries(entries, nil, time.Now())
+		root.mu.Unlock()
+		require.NoError(t, err)
+	}
+	close(stop)
+	wg.Wait()
 }

@@ -1,4 +1,4 @@
-// gclone-local VFS integration: copied from rclone v1.75.2; see vfs/UPSTREAM.txt.
+// gclone-local VFS integration: copied from rclone v1.76.1; see vfs/UPSTREAM.txt.
 
 package vfs
 
@@ -47,7 +47,7 @@ type Dir struct {
 	namespaceUpdated map[string]time.Time // local publication/tombstone times
 	observedAfter    time.Time            // reject older listing completions, even after tombstone pruning
 
-	modTimeMu sync.Mutex // protects the following
+	modTimeMu sync.Mutex // protects the following - leaf lock: take no other locks while holding it
 	modTime   time.Time
 
 	_virtuals atomic.Int32 // number of virtual directory entries in this directory and children
@@ -441,7 +441,13 @@ func (d *Dir) renameTreePath(dirPath string, descendant bool) {
 		d.entry = fs.NewDirCopy(d.vfs.ctx, d.entry).SetRemote(dirPath)
 	}
 
-	// Do the same to any child directories and files
+	d.renameChildrenLocked()
+}
+
+// renameChildrenLocked propagates the current path without reacquiring the
+// parent lock. The caller holds d.mu; each child rechecks its own binding
+// when the walk drops the lock to wait.
+func (d *Dir) renameChildrenLocked() {
 	for leaf, node := range d.items {
 		switch x := node.(type) {
 		case *Dir:
@@ -469,11 +475,15 @@ func (d *Dir) renameTreePath(dirPath string, descendant bool) {
 //
 // Reset the directory to new state, discarding all the objects and
 // reading everything again
+//
+// The caller must move the entry between the old and the new parent's
+// directory entries itself, holding each parent's lock as it does so.
 func (d *Dir) rename(newParent *Dir, fsDir fs.Directory) {
 	d.ForgetAll()
 
+	modTime := fsDir.ModTime(d.vfs.ctx)
 	d.modTimeMu.Lock()
-	d.modTime = fsDir.ModTime(d.vfs.ctx)
+	d.modTime = modTime
 	d.modTimeMu.Unlock()
 	d.mu.Lock()
 	oldPath := d.path
@@ -485,10 +495,8 @@ func (d *Dir) rename(newParent *Dir, fsDir fs.Directory) {
 	// The caller publishes the parent bindings after this move. Mutating
 	// parent.items here would bypass the parent's namespace mutex.
 	d.read = time.Time{}
+	d.renameChildrenLocked()
 	d.mu.Unlock()
-
-	// Rename any remaining items in the tree that we couldn't forget
-	d.renameTree(d.path)
 
 	// Rename in the cache
 	if d.vfs.cache != nil && d.vfs.cache.DirExists(oldPath) {
@@ -1330,6 +1338,15 @@ func (d *Dir) Remove() error {
 		fs.Errorf(d, "Dir.Remove failed to remove directory: %v", err)
 		return err
 	}
+	// The directory is gone, so no listing will resolve its virtual
+	// entries, which can only be deletes as it was empty. They must be
+	// removed now, or they will be counted in every parent and
+	// cache forgets blocked as a consequence
+	d.mu.Lock()
+	for leaf := range d.virtual {
+		d._deleteVirtual(leaf)
+	}
+	d.mu.Unlock()
 	// Remove the item from the parent directory listing
 	if d.parent != nil {
 		d.parent.delObject(d.Name())
